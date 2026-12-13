@@ -611,7 +611,7 @@ def update_local_time_cache(now_seconds=None):
         # Night dimming deliberately remains a display preference rather than
         # astronomical night: 20:30 to 06:59 in the configured local timezone.
         LOCAL_TIME_CACHE["night"] = hour > 20 or (hour == 20 and minute >= 30) or hour < 7
-        LOCAL_TIME_CACHE["festive"] = local[1] == 12 or (local[1] == 1 and local[2] <= 14)
+        LOCAL_TIME_CACHE["festive"] = local[1] == 12 or (local[1] == 1 and local[2] <= 6)
     except Exception:
         pass
 
@@ -1871,8 +1871,8 @@ def draw_weather(data, now_ms, pulses, data_fault=False):
     # complete local calendar day, not observations collected since midnight.
     outline_pixel_text("MIN", ui_shift + 4, 45, scale=1)
     outline_pixel_text("MAX", ui_shift + 26, 45, scale=1)
-    draw_pixel_text("MIN", ui_shift + 4, 45, clock_pen, scale=1)
-    draw_pixel_text("MAX", ui_shift + 26, 45, clock_pen, scale=1)
+    draw_pixel_text("MIN", ui_shift + 4, 45, animated_pen((85, 85, 85), pulses.amount("min", now_ms)), scale=1)
+    draw_pixel_text("MAX", ui_shift + 26, 45, animated_pen((85, 85, 85), pulses.amount("max", now_ms)), scale=1)
     draw_daily_temperature(
         min_temp, ui_shift + 4, 20,
         animated_pen(temperature_rgb(min_temp), pulses.amount("min", now_ms)),
