@@ -20,7 +20,7 @@ The matrix shows:
 - accumulated rain/snow effects
 - sunrise/sunset-aware daytime and night-time scenes
 - animated birds, ducks and ducklings
-- a festive Santa-and-reindeer procession during December and January 1–14
+- a festive Santa-and-reindeer procession during December and January 1–6
 - fish when the rain accumulation becomes deep enough
 - stars and shooting stars after sunset
 - assorted UFOs, including festive red, white and green craft
@@ -167,7 +167,7 @@ The default weather refresh is **10 minutes**. Open-Meteo's weather values do no
 
 ### Festive mode button
 
-The rear **button A** toggles between normal and festive presentation for the current boot. After a restart, the display returns to automatic mode: festive presentation runs from 1 December through 14 January. The temporary override is intentionally kept in RAM so pressing the button does not cause repeated writes to the Pico's flash storage.
+The rear **button A** toggles between normal and festive presentation for the current boot. After a restart, the display returns to automatic mode: festive presentation runs from 1 December through 6 January. The temporary override is intentionally kept in RAM so pressing the button does not cause repeated writes to the Pico's flash storage.
 
 During festive mode, the divider lights become coloured bulbs, some UFOs use Christmas palettes, and Santa with two trotting reindeer can cross the upper line during either daytime or nighttime.
 
@@ -272,7 +272,7 @@ Desktop regression tests exercise 64/128/192/256 widths, concurrent actor state 
 
 During daylight (using the existing sunrise/sunset logic), a seven-colour background rainbow appears once at :00 and :30 for six seconds, with a gentle 0.75-second fade at each end. It spans from the bottom-left through the top-middle to the bottom-right of the complete configured display, with one-pixel colour bands. Readings, water, creatures and warning borders retain foreground priority. A ten-second trigger window tolerates a slow weather request without replaying the same slot; nighttime abductions are unchanged. The elliptical profile is calculated once at boot and uses one byte per display column; horizontal runs reduce drawing calls.
 
-MIN/MAX labels now share the clock's exact pen, including its colour, brightness pulse and night dimming; the numerical min/max colours and decimals are unchanged. Updating the Pico requires both main.py and ambient_motion.py. No server changes are needed for this feature.
+MIN/MAX labels match the clock's resting grey and night dimming. Each label pulses only when its corresponding daily value changes; clock-minute and main-temperature pulses do not affect the labels. The numerical min/max colours and decimals are unchanged. For this pulse/festive-date update, only main.py needs copying to the Pico; no server change is needed.
 
 
 ## Brighter background and solar event time
